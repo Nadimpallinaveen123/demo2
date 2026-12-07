@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Employee Management</title>
+</head>
+
+<body>
+
+    <h2>Employee Management System</h2>
+
+    <a th:href="@{/employees/add}">
+        Add New Employee
+    </a>
+
+    <table border="1" cellpadding="10">
+
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Salary</th>
+            <th>Action</th>
+        </tr>
+
+        <tr th:each="emp : ${employees}">
+
+            <td th:text="${emp.id}"></td>
+
+            <td th:text="${emp.name}"></td>
+
+            <td th:text="${emp.salary}"></td>
+
+            <td>
+                <a th:href="@{/employees/delete/{id}(id=${emp.id})}">
+                    Delete
+                </a>
+            </td>
+
+        </tr>
+
+    </table>
+
+</body>
+</html>
